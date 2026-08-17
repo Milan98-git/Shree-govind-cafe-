@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Govind Cafe - Feedback Form</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Share Your Feedback</h1>
+      <p class="subtitle">Tell us how your experience was at Shree Govind Cafe.</p>
+
+      <form id="feedbackForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required minlength="2" />
+          <small class="error" id="nameError"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          <small class="error" id="emailError"></small>
+        </div>
+
+        <fieldset class="field">
+          <legend>Rate your experience</legend>
+          <div class="rating-group">
+            <label><input type="radio" name="rating" value="1" required /> 1</label>
+            <label><input type="radio" name="rating" value="2" /> 2</label>
+            <label><input type="radio" name="rating" value="3" /> 3</label>
+            <label><input type="radio" name="rating" value="4" /> 4</label>
+            <label><input type="radio" name="rating" value="5" /> 5</label>
+          </div>
+          <small class="error" id="ratingError"></small>
+        </fieldset>
+
+        <div class="field">
+          <label for="category">Feedback type</label>
+          <select id="category" name="category" required>
+            <option value="">Select one</option>
+            <option value="food">Food</option>
+            <option value="service">Service</option>
+            <option value="ambience">Ambience</option>
+            <option value="other">Other</option>
+          </select>
+          <small class="error" id="categoryError"></small>
+        </div>
+
+        <div class="field">
+          <label for="message">Feedback</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write your feedback..." required minlength="10" maxlength="500"></textarea>
+          <div class="meta-row">
+            <small class="hint">Minimum 10 characters</small>
+            <small id="charCounter">0/500</small>
+          </div>
+          <small class="error" id="messageError"></small>
+        </div>
+
+        <button type="submit">Submit Feedback</button>
+      </form>
+
+      <p id="successMessage" class="success" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
