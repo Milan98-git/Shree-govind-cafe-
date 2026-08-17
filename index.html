@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Govind Chai And Cafe — Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#1F3D2B;
+    --green-light:#2E5339;
+    --mustard:#D9A62E;
+    --steel:#C7CDD1;
+    --paper:#FBF8F2;
+    --rust:#A6412E;
+    --ink:#22281F;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:var(--green);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(217,166,46,0.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(217,166,46,0.06), transparent 45%);
+    font-family:'Work Sans', sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    padding:28px 14px 60px;
+  }
+  .chit{
+    width:100%;
+    max-width:420px;
+    background:var(--paper);
+    position:relative;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+  }
+  .perf-top, .perf-bottom{
+    height:14px;
+    background:
+      radial-gradient(circle at 10px 7px, var(--green) 7px, transparent 7.5px) repeat-x;
+    background-size:20px 14px;
+  }
+  .perf-bottom{ transform: rotate(180deg); }
+  .inner{ padding:26px 26px 30px; }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    color:var(--rust);
+    text-transform:uppercase;
+    display:flex;
+    justify-content:space-between;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:30px;
+    line-height:1.05;
+    margin:8px 0 2px;
+    color:var(--green);
+  }
+  .sub{
+    font-size:13.5px;
+    color:#5b6154;
+    margin-bottom:18px;
+  }
+  .dashed{
+    border-top:1.5px dashed #b9b19f;
+    margin:18px 0;
+  }
+  .shop-toggle{
+    display:flex;
+    background:#eee7d8;
+    border-radius:999px;
+    padding:4px;
+    gap:4px;
+    margin-bottom:22px;
+  }
+  .shop-toggle button{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:10px 6px;
+    font-family:'Work Sans', sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    color:#6b6a5e;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .shop-toggle button.active{
+    background:var(--green);
+    color:var(--paper);
+  }
+  label.field-label{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--green-light);
+    display:block;
+    margin-bottom:10px;
+  }
+  .rating-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .leaf-btn{
+    flex:1;
+    aspect-ratio:1;
+    border:1.5px solid #d8d2c0;
+    background:#fff;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .leaf-btn svg{ width:22px; height:22px; stroke:#a39d89; fill:none; stroke-width:1.6; transition:all .15s ease;}
+  .leaf-btn.filled{ background:var(--green); border-color:var(--green); }
+  .leaf-btn.filled svg{ fill:var(--mustard); stroke:var(--mustard); }
+  .rating-caption{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--rust);
+    min-height:16px;
+    margin:-14px 0 20px;
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:22px;
+  }
+  .chip{
+    border:1.5px solid #d8d2c0;
+    background:#fff;
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    color:#57543f;
+    transition:all .15s ease;
+  }
+  .chip.active{
+    background:var(--mustard);
+    border-color:var(--mustard);
+    color:var(--green);
+    font-weight:600;
+  }
+  textarea, input[type=text], input[type=tel]{
+    width:100%;
+    border:1.5px solid #d8d2c0;
+    background:#fff;
+    border-radius:10px;
+    padding:12px 14px;
+    font-family:'Work Sans', sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    resize:none;
+    margin-bottom:18px;
+  }
+  textarea::placeholder, input::placeholder{ color:#a8a394; }
+  textarea:focus, input:focus, .chip:focus-visible, .leaf-btn:focus-visible, .shop-toggle button:focus-visible{
+    outline:2.5px solid var(--rust);
+    outline-offset:2px;
+  }
+  .row-two{ display:flex; gap:10px; }
+  .row-two > div{ flex:1; }
+  .submit-btn{
+    width:100%;
+    background:var(--rust);
+    color:var(--paper);
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    font-family:'Space Mono', monospace;
+    font-size:14px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .1s ease, background .2s ease;
+  }
+  .submit-btn:active{ transform:scale(0.98); }
+  .submit-btn:disabled{ background:#c9bfae; cursor:not-allowed; }
+  .stamp{
+    display:none;
+    text-align:center;
+    padding:20px 0 4px;
+  }
+  .stamp.show{ display:block; }
+  .stamp .ring{
+    width:84px; height:84px;
+    border:3px solid var(--green);
+    border-radius:50%;
+    margin:0 auto 14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transform:rotate(-8deg);
+  }
+  .stamp .ring svg{ width:38px; height:38px; stroke:var(--green); fill:none; stroke-width:2; }
+  .stamp h2{
+    font-family:'Fraunces', serif;
+    color:var(--green);
+    font-size:22px;
+    margin:0 0 6px;
+  }
+  .stamp p{ color:#6b6a5e; font-size:13.5px; margin:0 0 20px;}
+  .again{
+    background:none;
+    border:1.5px solid var(--green);
+    color:var(--green);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .footer-note{
+    text-align:center;
+    margin-top:22px;
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    color:#8f8a7a;
+    letter-spacing:.05em;
+  }
+  .owner-link{
+    display:block;
+    text-align:center;
+    margin-top:14px;
+    font-size:11.5px;
+    color:#8f8a7a;
+    text-decoration:underline;
+    cursor:pointer;
+    background:none;
+    border:none;
+    width:100%;
+    font-family:'Work Sans', sans-serif;
+  }
+
+  /* Owner view */
+  .owner-panel{ display:none; }
+  .owner-panel.show{ display:block; }
+  .form-panel.hide{ display:none; }
+  .owner-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom:6px;
+  }
+  .owner-header button{
+    background:none;border:none;color:var(--rust);
+    font-family:'Space Mono', monospace; font-size:11px; cursor:pointer;
+    text-transform:uppercase; letter-spacing:.06em;
+  }
+  .stats-row{
+    display:flex;
+    gap:10px;
+    margin:16px 0 20px;
+  }
+  .stat-box{
+    flex:1;
+    background:#fff;
+    border:1.5px solid #d8d2c0;
+    border-radius:10px;
+    padding:12px;
+    text-align:center;
+  }
+  .stat-box .num{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:24px;
+    color:var(--green);
+  }
+  .stat-box .lbl{
+    font-family:'Space Mono', monospace;
+    font-size:9.5px;
+    color:#8f8a7a;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .review-item{
+    border-top:1px dashed #d8d2c0;
+    padding:14px 0;
+  }
+  .review-item:first-child{ border-top:none; }
+  .review-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:6px;
+  }
+  .review-shop{
+    font-family:'Space Mono', monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    color:var(--rust);
+    letter-spacing:.05em;
+  }
+  .review-stars{ font-size:12px; color:var(--mustard); letter-spacing:1px;}
+  .review-tags{ font-size:11px; color:#8f8a7a; margin-bottom:4px; }
+  .review-comment{ font-size:13.5px; color:var(--ink); line-height:1.4; }
+  .review-empty{
+    text-align:center;
+    color:#8f8a7a;
+    font-size:13px;
+    padding:30px 0;
+  }
+  .loading{ text-align:center; color:#8f8a7a; font-size:13px; padding:20px 0;}
+</style>
+</head>
+<body>
+
+<div class="chit">
+  <div class="perf-top"></div>
+  <div class="inner">
+
+    <div id="formPanel" class="form-panel">
+      <div class="eyebrow"><span>Shree Govind Chai And Cafe</span><span id="dateNow"></span></div>
+      <h1>How was it?</h1>
+      <div class="sub">Tell us how your visit went — takes 20 seconds.</div>
+
+      <div class="shop-toggle" id="shopToggle">
+        <button type="button" data-shop="Café" class="active">Café</button>
+        <button type="button" data-shop="Tea Shop">Tea Shop</button>
+      </div>
+
+      <label class="field-label">Rate your visit</label>
+      <div class="rating-row" id="ratingRow"></div>
+      <div class="rating-caption" id="ratingCaption">&nbsp;</div>
+
+      <label class="field-label">What stood out?</label>
+      <div class="chips" id="chips">
+        <div class="chip" data-tag="Taste">Taste</div>
+        <div class="chip" data-tag="Service">Service</div>
+        <div class="chip" data-tag="Cleanliness">Cleanliness</div>
+        <div class="chip" data-tag="Price">Price</div>
+        <div class="chip" data-tag="Speed">Speed</div>
+      </div>
+
+      <label class="field-label">Anything else? (optional)</label>
+      <textarea id="comment" rows="3" placeholder="Tell us more..."></textarea>
+
+      <label class="field-label">Your details (optional)</label>
+      <div class="row-two">
+        <div><input type="text" id="nameInput" placeholder="Name"></div>
+        <div><input type="tel" id="phoneInput" placeholder="Phone"></div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn">Send Feedback</button>
+
+      <div class="footer-note">YOUR FEEDBACK GOES DIRECTLY TO THE OWNER</div>
+      <button class="owner-link" id="ownerLink">View feedback (owner)</button>
+    </div>
+
+    <div class="stamp" id="stamp">
+      <div class="ring">
+        <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>Feedback received</h2>
+      <p>Thank you — it really helps us improve.</p>
+      <button class="again" id="againBtn">Leave another</button>
+    </div>
+
+    <div class="owner-panel" id="ownerPanel">
+      <div class="owner-header">
+        <span class="eyebrow" style="margin:0;">Owner View</span>
+        <button id="closeOwner">Close</button>
+      </div>
+      <h1 style="font-size:24px;">All Feedback</h1>
+      <div class="sub" style="margin-top:-8px;">Shree Govind Chai And Cafe</div>
+      <div class="stats-row" id="statsRow"></div>
+      <div id="reviewList"><div class="loading">Loading...</div></div>
+    </div>
+
+  </div>
+  <div class="perf-bottom"></div>
+</div>
+
+<script>
+const LEAF = '<svg viewBox="0 0 24 24"><path d="M4 20c8-1 13-6 14-14-8 1-13 6-14 14z" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 18c3-4 6-7 10-10" stroke-linecap="round"/></svg>';
+
+document.getElementById('dateNow').textContent = new Date().toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+
+let state = { shop: 'Café', rating: 0, tags: [] };
+
+// Shop toggle
+document.getElementById('shopToggle').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  document.querySelectorAll('#shopToggle button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.shop = btn.dataset.shop;
+});
+
+// Rating leaves
+const ratingRow = document.getElementById('ratingRow');
+const captions = {1:'Not great', 2:'Could be better', 3:'It was okay', 4:'Good visit', 5:'Loved it!'};
+for(let i=1;i<=5;i++){
+  const b = document.createElement('button');
+  b.type='button';
+  b.className='leaf-btn';
+  b.dataset.val=i;
+  b.innerHTML = LEAF;
+  b.addEventListener('click', ()=>{
+    state.rating = i;
+    document.querySelectorAll('.leaf-btn').forEach(el=>{
+      el.classList.toggle('filled', Number(el.dataset.val) <= i);
+    });
+    document.getElementById('ratingCaption').textContent = captions[i];
+  });
+  ratingRow.appendChild(b);
+}
+
+// Chips
+document.getElementById('chips').addEventListener('click', (e)=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  chip.classList.toggle('active');
+  const tag = chip.dataset.tag;
+  if(state.tags.includes(tag)) state.tags = state.tags.filter(t=>t!==tag);
+  else state.tags.push(tag);
+});
+
+// Submit
+document.getElementById('submitBtn').addEventListener('click', async ()=>{
+  const btn = document.getElementById('submitBtn');
+  if(state.rating === 0){
+    document.getElementById('ratingCaption').textContent = 'Please choose a rating';
+    document.getElementById('ratingCaption').style.color = 'var(--rust)';
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  const entry = {
+    shop: state.shop,
+    rating: state.rating,
+    tags: state.tags,
+    comment: document.getElementById('comment').value.trim(),
+    name: document.getElementById('nameInput').value.trim(),
+    phone: document.getElementById('phoneInput').value.trim(),
+    ts: Date.now(),
+    date: new Date().toISOString()
+  };
+
+  const key = 'review:' + entry.ts + ':' + Math.random().toString(36).slice(2,7);
+  const payload = JSON.stringify(entry);
+
+  async function trySave(){
+    return await window.storage.set(key, payload, true);
+  }
+
+  let saved = false;
+  let lastErr = null;
+  for(let attempt=0; attempt<3 && !saved; attempt++){
+    try{
+      if(attempt>0) await new Promise(r=>setTimeout(r, 500*attempt));
+      const result = await trySave();
+      if(result) saved = true;
+    }catch(err){
+      lastErr = err;
+    }
+  }
+
+  if(saved){
+    document.getElementById('formPanel').style.display='none';
+    document.getElementById('stamp').classList.add('show');
+  }else{
+    console.error(lastErr);
+    btn.disabled = false;
+    btn.textContent = 'Send Feedback';
+    document.getElementById('ratingCaption').textContent = 'Could not save — please tap Send again';
+    document.getElementById('ratingCaption').style.color = 'var(--rust)';
+  }
+});
+
+document.getElementById('againBtn').addEventListener('click', ()=>{
+  state = { shop: 'Café', rating: 0, tags: [] };
+  document.getElementById('comment').value='';
+  document.getElementById('nameInput').value='';
+  document.getElementById('phoneInput').value='';
+  document.querySelectorAll('.leaf-btn').forEach(el=>el.classList.remove('filled'));
+  document.querySelectorAll('.chip').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('#shopToggle button').forEach(b=>b.classList.remove('active'));
+  document.querySelector('#shopToggle button').classList.add('active');
+  document.getElementById('ratingCaption').textContent = '';
+  document.getElementById('ratingCaption').style.color = 'var(--rust)';
+  document.getElementById('stamp').classList.remove('show');
+  document.getElementById('formPanel').style.display='block';
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = false;
+  btn.textContent = 'Send Feedback';
+});
+
+// Owner view
+document.getElementById('ownerLink').addEventListener('click', async ()=>{
+  document.getElementById('formPanel').style.display='none';
+  document.getElementById('ownerPanel').classList.add('show');
+  await loadReviews();
+});
+document.getElementById('closeOwner').addEventListener('click', ()=>{
+  document.getElementById('ownerPanel').classList.remove('show');
+  document.getElementById('formPanel').style.display='block';
+});
+
+async function loadReviews(){
+  const listEl = document.getElementById('reviewList');
+  const statsEl = document.getElementById('statsRow');
+  listEl.innerHTML = '<div class="loading">Loading...</div>';
+  try{
+    const result = await window.storage.list('review:', true);
+    const keys = (result && result.keys) ? result.keys : [];
+    if(keys.length === 0){
+      statsEl.innerHTML = '';
+      listEl.innerHTML = '<div class="review-empty">No feedback yet — share the page with customers.</div>';
+      return;
+    }
+    const entries = [];
+    for(const k of keys){
+      try{
+        const r = await window.storage.get(k, true);
+        if(r && r.value) entries.push(JSON.parse(r.value));
+      }catch(e){}
+    }
+    entries.sort((a,b)=> b.ts - a.ts);
+
+    const avg = (entries.reduce((s,e)=>s+e.rating,0) / entries.length).toFixed(1);
+    const cafeCount = entries.filter(e=>e.shop==='Café').length;
+    const teaCount = entries.filter(e=>e.shop==='Tea Shop').length;
+
+    statsEl.innerHTML = `
+      <div class="stat-box"><div class="num">${avg}</div><div class="lbl">Avg Rating</div></div>
+      <div class="stat-box"><div class="num">${entries.length}</div><div class="lbl">Total</div></div>
+      <div class="stat-box"><div class="num">${cafeCount}/${teaCount}</div><div class="lbl">Café/Tea</div></div>
+    `;
+
+    listEl.innerHTML = entries.map(e=>{
+      const stars = '●'.repeat(e.rating) + '○'.repeat(5-e.rating);
+      const tags = (e.tags||[]).join(' · ');
+      const who = e.name ? e.name + (e.phone ? ' · '+e.phone : '') : '';
+      const dt = e.date ? new Date(e.date).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}) : '';
+      return `<div class="review-item">
+        <div class="review-meta">
+          <span class="review-shop">${e.shop} · ${dt}</span>
+          <span class="review-stars">${stars}</span>
+        </div>
+        ${tags ? `<div class="review-tags">${tags}</div>` : ''}
+        ${e.comment ? `<div class="review-comment">${escapeHtml(e.comment)}</div>` : ''}
+        ${who ? `<div class="review-tags" style="margin-top:4px;">${escapeHtml(who)}</div>` : ''}
+      </div>`;
+    }).join('');
+  }catch(err){
+    console.error(err);
+    listEl.innerHTML = '<div class="review-empty">Could not load feedback. Try again.</div>';
+  }
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+</script>
+
+</body>
+</html>
